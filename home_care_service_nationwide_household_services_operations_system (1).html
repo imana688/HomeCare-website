@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Care Service | Care Today, Comfort Tomorrow — Semenanjung, Sabah & Sarawak</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#051536',
+                            900: '#0B2D6B',
+                            800: '#133E8C',
+                            700: '#1D52B0',
+                        },
+                        gold: {
+                            300: '#F5D076',
+                            400: '#E5B54F',
+                            500: '#D49A2A',
+                            600: '#B57F1B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .hero-backdrop {
+            background: radial-gradient(circle at 80% 20%, rgba(212, 154, 42, 0.28) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 80%, rgba(29, 82, 176, 0.45) 0%, transparent 50%),
+                        linear-gradient(135deg, #051536 0%, #0B2D6B 55%, #163E88 100%);
+        }
+        .gold-glow {
+            box-shadow: 0 22px 55px -12px rgba(212, 154, 42, 0.35);
+        }
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+            50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+        }
+        .emergency-pulse {
+            animation: pulse-border 2s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Top Promo Bar -->
+    <div class="bg-navy-950 text-white text-xs sm:text-sm py-2.5 px-4 text-center relative z-50 border-b border-gold-500/30">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-500 text-navy-950 uppercase tracking-wider">New Customer Promo</span>
+            <span>Get <strong>RM20 OFF</strong> your first booking across Semenanjung, Sabah & Sarawak! Use code:</span>
+            <button onclick="copyPromoCode()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-2.5 py-0.5 rounded-md font-mono font-bold text-gold-300 transition cursor-pointer" title="Click to copy">
+                <span>HOMECARE20</span>
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 sm:h-24">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-3.5 cursor-pointer" onclick="switchPortal('customer')">
+                    <div class="bg-white rounded-2xl p-1.5 border border-gold-500/50 shadow-md shrink-0">
+                        <img src="image_daa2e3.jpg"
+                             data-brand-logo
+                             onerror="handleLogoError(this)"
+                             alt="Home Care Service Logo"
+                             class="h-12 sm:h-16 w-auto object-contain rounded-xl">
+                    </div>
+                    <div class="hidden sm:block">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xl lg:text-2xl font-extrabold tracking-tight text-navy-900">Home Care Service</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-gold-500/20 text-navy-900 border border-gold-500/40">MY</span>
+                        </div>
+                        <p class="text-xs font-semibold text-gold-600 italic">Care Today, Comfort Tomorrow</p>
+                    </div>
+                </div>
+
+                <!-- Customer Nav Links -->
+                <nav id="customer-nav-links" class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                    <a href="#services" class="hover:text-navy-900 transition">Services & Rates</a>
+                    <a href="#booking-section" class="hover:text-navy-900 transition">Book Now</a>
+                    <a href="#founders-section" class="hover:text-navy-900 transition">Our Founders</a>
+                    <button onclick="openTrackModal()" class="hover:text-navy-900 transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="search" class="w-4 h-4 text-gold-600"></i>
+                        <span>Track Order</span>
+                    </button>
+                    <a href="#join-us" class="hover:text-navy-900 transition flex items-center gap-1.5">
+                        <span>Join Us</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 rounded-full">Hiring</span>
+                    </a>
+                </nav>
+
+                <!-- Portal Switcher & Mobile Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openTrackModal()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" title="Track Booking">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Dual Portal Switcher Pill -->
+                    <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                        <button id="btn-view-customer" onclick="switchPortal('customer')" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-navy-900 shadow-sm cursor-pointer">
+                            <i data-lucide="globe" class="w-4 h-4 text-gold-600"></i>
+                            <span>Customer Site</span>
+                        </button>
+                        <button id="btn-view-company" onclick="requestCompanyPortal()" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-navy-900 cursor-pointer">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-navy-900"></i>
+                            <span>Company System</span>
+                            <span id="nav-pending-badge" class="hidden ml-0.5 px-1.5 py-0.5 bg-red-500 text-white text-[10px] rounded-full font-extrabold">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- PORTAL 1: PUBLIC CUSTOMER WEBSITE                                     -->
+    <!-- ===================================================================== -->
+    <main id="customer-portal" class="block">
+
+        <!-- 1. EXPANSIVE HERO SECTION WITH ILLUSTRATED MODERN HOME BACKDROP & GIANT LOGO -->
+        <section class="relative overflow-hidden hero-backdrop text-white min-h-[86vh] flex items-center">
+            <!-- Architectural Modern Home Interior & Skyline SVG Backdrop -->
+            <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 1440 800" fill="none" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <linearGradient id="goldLine" x1="0" y1="0" x2="1440" y2="800" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F5D076" stop-opacity="0.7"/>
+                        <stop offset="50%" stop-color="#D49A2A" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+                    </linearGradient>
+                </defs>
+                <!-- Architectural Grid & Modern Roof Lines -->
+                <path d="M0 640 H1440 M0 710 H1440" stroke="url(#goldLine)" stroke-width="2"/>
+                <path d="M780 580 L1060 320 L1340 580" stroke="#F5D076" stroke-width="6" stroke-linecap="round"/>
+                <path d="M840 540 L1060 340 L1280 540" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 8"/>
+                <rect x="920" y="490" width="280" height="220" rx="16" stroke="#F5D076" stroke-width="3" fill="rgba(255,255,255,0.03)"/>
+                <rect x="960" y="530" width="80" height="80" rx="8" stroke="#F5D076" stroke-width="2"/>
+                <rect x="1080" y="530" width="80" height="180" rx="8" stroke="#F5D076" stroke-width="2"/>
+                <!-- Glowing Comfort Orbs -->
+                <circle cx="1180" cy="220" r="140" fill="rgba(245, 208, 118, 0.14)"/>
+                <circle cx="240" cy="180" r="180" fill="rgba(255, 255, 255, 0.06)"/>
+            </svg>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 w-full">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Hero Copy -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold-400/40 backdrop-blur-sm text-gold-300 text-xs sm:text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                            <span>Trusted Nationwide Household Care — Semenanjung, Sabah & Sarawak</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                            Care Today, <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-200">Comfort Tomorrow.</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+                            Welcome to <strong>Home Care Service</strong>. From spotless deep cleaning, aircond servicing, and wiring to 24/7 urgent burst pipe emergencies—our certified local specialists serve every home across all 13 states and 3 federal territories.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                            <a href="#booking-section" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-navy-950 font-extrabold text-base shadow-xl shadow-gold-500/25 transition transform hover:-translate-y-0.5">
+                                <span>Book a Service Now</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </a>
+                            <button onclick="bookEmergencyQuick()" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-base border border-red-400/40 shadow-lg transition cursor-pointer">
+                                <i data-lucide="siren" class="w-5 h-5 animate-bounce"></i>
+                                <span>24/7 Emergency Dispatch</span>
+                            </button>
+                        </div>
+
+                        <!-- Trust Badges -->
+                        <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-white/15">
+                            <div class="flex items-start gap-2.5">
+                                <div class="p-2 rounded-lg bg-gold-500/20 text-gold-300 shrink-0">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-xs sm:text-sm text-white">100% Certified</p>
+                                    <p class="text-[11px] sm:text-xs text-slate-300">SKM & CIDB Trained</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <div class="p-2 rounded-lg bg-gold-500/20 text-gold-300 shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-xs sm:text-sm text-white">All Malaysia</p>
+                                    <p class="text-[11px] sm:text-xs text-slate-300">KL, Sabah & Sarawak</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <div class="p-2 rounded-lg bg-red-500/25 text-red-300 shrink-0">
+                                    <i data-lucide="zap" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-xs sm:text-sm text-white">2-Hr Response</p>
+                                    <p class="text-[11px] sm:text-xs text-slate-300">24/7 Urgent Dispatch</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Showcase: Giant Official Logo Centerpiece + Instant Estimator -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <!-- Giant Logo Showcase Card -->
+                        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-gold-400 gold-glow text-center relative overflow-hidden">
+                            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-navy-900 text-gold-300 text-[10px] font-extrabold uppercase tracking-wider">
+                                Official Brand
+                            </div>
+                            <img src="image_daa2e3.jpg"
+                                 data-brand-logo
+                                 onerror="handleLogoError(this)"
+                                 alt="Home Care Service Official Emblem"
+                                 class="w-full max-h-64 sm:max-h-72 object-contain mx-auto rounded-2xl">
+                        </div>
+
+                        <!-- Instant Service Estimator -->
+                        <div class="bg-white/95 backdrop-blur-md text-slate-900 rounded-3xl p-5 sm:p-6 shadow-2xl border border-gold-400/40">
+                            <div class="flex items-center justify-between mb-3">
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-extrabold text-navy-900">Instant Service Estimator</h3>
+                                    <p class="text-xs text-slate-500">Transparent MYR rates across Malaysia</p>
+                                </div>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">4.9 ★ Trusted</span>
+                            </div>
+
+                            <div class="grid sm:grid-cols-12 gap-3 items-center">
+                                <div class="sm:col-span-7">
+                                    <select id="hero-calc-service" onchange="updateHeroEstimator()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-navy-900 outline-none">
+                                        <option value="cleaning">Deep Home Cleaning (From RM 120)</option>
+                                        <option value="aircond">Aircond & Electrical Servicing (From RM 90)</option>
+                                        <option value="plumbing">Plumbing & Pipe Leak Repair (From RM 110)</option>
+                                        <option value="pest">Eco Pest Control Treatment (From RM 150)</option>
+                                        <option value="painting">Painting & Handyman Works (From RM 140)</option>
+                                        <option value="appliance">Home Appliance Repair (From RM 95)</option>
+                                        <option value="garden">Lawn & Garden Care (From RM 85)</option>
+                                        <option value="sanitization">Home & Office Sanitization (From RM 130)</option>
+                                    </select>
+                                </div>
+
+                                <div class="sm:col-span-5 flex items-center justify-between px-3 py-2 rounded-xl bg-red-50 border border-red-200">
+                                    <label for="hero-calc-emergency" class="text-xs font-bold text-red-900 cursor-pointer flex items-center gap-1.5">
+                                        <i data-lucide="siren" class="w-4 h-4 text-red-600"></i>
+                                        <span>Emergency (+RM50)</span>
+                                    </label>
+                                    <input type="checkbox" id="hero-calc-emergency" onchange="updateHeroEstimator()" class="w-5 h-5 accent-red-600 rounded cursor-pointer">
+                                </div>
+                            </div>
+
+                            <div class="mt-3.5 bg-navy-900 text-white rounded-2xl p-3.5 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-gold-300 block">Estimated Starting Price</span>
+                                    <span id="hero-calc-price" class="text-2xl font-extrabold text-white">RM 120</span>
+                                </div>
+                                <button onclick="transferHeroToBooking()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                                    Continue Booking →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SERVICES & TRANSPARENT PRICING SECTION -->
+        <section id="services" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-navy-900 bg-gold-500/20 px-3 py-1 rounded-full">Complete Home Solutions</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-3">Every Household Service Under One Roof</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Click any service card to pre-select it in our booking form. Need urgent help at night or on public holidays? Enable <strong>24/7 Emergency Service</strong> for rapid dispatch.
+                </p>
+            </div>
+
+            <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service Cards populated via JS -->
+            </div>
+
+            <!-- Emergency Service Highlight Banner -->
+            <div class="mt-12 rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 emergency-pulse">
+                        <i data-lucide="siren" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 text-amber-200 text-xs font-bold mb-1">
+                            <span>24/7 URGENT RESPONSE • ALL MALAYSIA</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold">Burst Pipe, Power Trip, or Urgent Cleaning?</h3>
+                        <p class="text-sm text-red-100 mt-1">
+                            Activate <strong>Emergency Dispatch (+RM 50 priority surcharge)</strong> in the booking form and our standby technician will be dispatched within 2 hours—day or night.
+                        </p>
+                    </div>
+                </div>
+                <button onclick="bookEmergencyQuick()" class="w-full lg:w-auto px-6 py-3.5 rounded-xl bg-white text-red-700 hover:bg-red-50 font-extrabold text-sm shadow-lg transition shrink-0 cursor-pointer">
+                    Request Emergency Team
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE CUSTOMER BOOKING FORM & LIVE ESTIMATE -->
+        <section id="booking-section" class="py-16 sm:py-24 bg-slate-100 border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+                    <!-- Left Column: Easy Booking Form -->
+                    <div class="lg:col-span-8 bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-10">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-6 border-b border-slate-100 mb-6">
+                            <div>
+                                <span class="text-xs font-bold text-gold-600 uppercase tracking-wider">Fast & Easy Online Booking</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Book Your Home Service</h2>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                Pay Only After Service Inspection
+                            </span>
+                        </div>
+
+                        <form id="customer-booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-6">
+                            <!-- Step 1: Service & Emergency Toggle -->
+                            <div class="space-y-4">
+                                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">1</span>
+                                    Select Service & Priority Level
+                                </h3>
+
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Service Required *</label>
+                                        <select id="book-service" onchange="calculateBookingTotal()" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium bg-white focus:ring-2 focus:ring-navy-900 outline-none">
+                                            <option value="cleaning">Deep Home Cleaning (Base RM 120)</option>
+                                            <option value="aircond">Aircond & Electrical Servicing (Base RM 90)</option>
+                                            <option value="plumbing">Plumbing & Leak Repair (Base RM 110)</option>
+                                            <option value="pest">Pest Control Treatment (Base RM 150)</option>
+                                            <option value="painting">Painting & Handyman (Base RM 140)</option>
+                                            <option value="appliance">Home Appliance Repair (Base RM 95)</option>
+                                            <option value="garden">Lawn & Garden Care (Base RM 85)</option>
+                                            <option value="sanitization">Home & Office Sanitization (Base RM 130)</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Property Type *</label>
+                                        <select id="book-property" onchange="calculateBookingTotal()" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium bg-white focus:ring-2 focus:ring-navy-900 outline-none">
+                                            <option value="condo">Condo / Apartment / Flat (+RM 0)</option>
+                                            <option value="terrace">Terrace / Link House (+RM 20)</option>
+                                            <option value="semid">Semi-D / Bungalow (+RM 50)</option>
+                                            <option value="office">Office / Shoplot (+RM 40)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Emergency Service Toggle Box -->
+                                <div id="emergency-box" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 transition-all">
+                                    <label class="flex items-start sm:items-center justify-between gap-4 cursor-pointer">
+                                        <div class="flex items-start sm:items-center gap-3">
+                                            <div class="p-2.5 rounded-xl bg-red-100 text-red-600 shrink-0 mt-0.5 sm:mt-0">
+                                                <i data-lucide="siren" class="w-6 h-6"></i>
+                                            </div>
+                                            <div>
+                                                <div class="flex flex-wrap items-center gap-2">
+                                                    <span class="font-extrabold text-sm sm:text-base text-navy-900">24/7 Urgent / Emergency Dispatch</span>
+                                                    <span class="px-2 py-0.5 rounded-md bg-red-600 text-white text-[11px] font-bold">+RM 50 Priority Fee</span>
+                                                </div>
+                                                <p class="text-xs text-slate-600 mt-0.5">Guaranteed standby technician dispatch within 2 hours (including nights, weekends & public holidays).</p>
+                                            </div>
+                                        </div>
+                                        <input type="checkbox" id="book-emergency" onchange="calculateBookingTotal()" class="w-6 h-6 accent-red-600 rounded-lg cursor-pointer shrink-0">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Location Across Malaysia (Including Sabah & Sarawak) -->
+                            <div class="space-y-4 pt-2">
+                                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">2</span>
+                                    Location & Schedule (All Malaysia Covered)
+                                </h3>
+
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">State / Federal Territory *</label>
+                                        <select id="book-state" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium bg-white focus:ring-2 focus:ring-navy-900 outline-none">
+                                            <optgroup label="Borneo (East Malaysia)">
+                                                <option value="Sabah">Sabah (Kota Kinabalu, Sandakan, Tawau, etc.)</option>
+                                                <option value="Sarawak">Sarawak (Kuching, Miri, Sibu, Bintulu, etc.)</option>
+                                                <option value="Labuan">W.P. Labuan</option>
+                                            </optgroup>
+                                            <optgroup label="Central & Southern Semenanjung">
+                                                <option value="Kuala Lumpur" selected>W.P. Kuala Lumpur</option>
+                                                <option value="Selangor">Selangor</option>
+                                                <option value="Putrajaya">W.P. Putrajaya</option>
+                                                <option value="Johor">Johor</option>
+                                                <option value="Negeri Sembilan">Negeri Sembilan</option>
+                                                <option value="Melaka">Melaka</option>
+                                            </optgroup>
+                                            <optgroup label="Northern & East Coast Semenanjung">
+                                                <option value="Penang">Pulau Pinang (Penang)</option>
+                                                <option value="Perak">Perak</option>
+                                                <option value="Kedah">Kedah</option>
+                                                <option value="Perlis">Perlis</option>
+                                                <option value="Pahang">Pahang</option>
+                                                <option value="Terengganu">Terengganu</option>
+                                                <option value="Kelantan">Kelantan</option>
+                                            </optgroup>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">City / Area & Postcode *</label>
+                                        <input type="text" id="book-city" required placeholder="e.g. Kota Kinabalu 88000 / Petaling Jaya 47400" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-navy-900 outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Preferred Date *</label>
+                                        <input type="date" id="book-date" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-navy-900 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Preferred Time Slot *</label>
+                                        <select id="book-time" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium bg-white focus:ring-2 focus:ring-navy-900 outline-none">
+                                            <option value="Immediate / ASAP (Emergency)">Immediate / ASAP (Emergency Dispatch)</option>
+                                            <option value="Morning (9:00 AM - 12:00 PM)" selected>Morning (9:00 AM - 12:00 PM)</option>
+                                            <option value="Afternoon (1:00 PM - 5:00 PM)">Afternoon (1:00 PM - 5:00 PM)</option>
+                                            <option value="Evening (6:00 PM - 9:00 PM)">Evening (6:00 PM - 9:00 PM)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Customer Contact Details -->
+                            <div class="space-y-4 pt-2">
+                                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">3</span>
+                                    Your Contact & Address Details
+                                </h3>
+
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Full Name *</label>
+                                        <input type="text" id="book-name" required placeholder="e.g. Ahmad Bin Razak / Siti Aminah" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-navy-900 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp / Phone Number (+60) *</label>
+                                        <input type="tel" id="book-phone" required placeholder="e.g. 012-3456789" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-navy-900 outline-none">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Full Street Address & Issue Notes *</label>
+                                    <textarea id="book-address" rows="3" required placeholder="House/Unit No., Street Name, Landmark, and brief details" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-navy-900 outline-none"></textarea>
+                                </div>
+
+                                <!-- Promo Code Input -->
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="text" id="book-promo" placeholder="Promo code (Try: HOMECARE20)" class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm uppercase font-mono focus:ring-2 focus:ring-navy-900 outline-none">
+                                    <button type="button" onclick="applyPromoToBooking()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition cursor-pointer">
+                                        Apply Code
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="submit-booking-btn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-navy-900 to-navy-800 hover:from-navy-800 hover:to-navy-700 text-white font-extrabold text-base sm:text-lg shadow-xl border border-gold-400/40 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400"></i>
+                                <span>Confirm & Send Order to Home Care Service</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column: Live Order Summary & Quick Tracker -->
+                    <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+                        <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-gold-400/30">
+                            <h3 class="text-lg font-extrabold flex items-center gap-2 pb-4 border-b border-white/10">
+                                <i data-lucide="receipt" class="w-5 h-5 text-gold-400"></i>
+                                <span>Live Price Summary (MYR)</span>
+                            </h3>
+
+                            <div class="space-y-3.5 py-5 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-300">Selected Service:</span>
+                                    <span id="sum-service-name" class="font-bold text-right">Deep Home Cleaning</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-300">Base Service Rate:</span>
+                                    <span id="sum-base-price" class="font-semibold">RM 120.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-300">Property Size Adj.:</span>
+                                    <span id="sum-prop-price" class="font-semibold">RM 0.00</span>
+                                </div>
+                                <div id="sum-emergency-row" class="hidden flex justify-between text-amber-300 font-bold">
+                                    <span class="flex items-center gap-1"><i data-lucide="siren" class="w-4 h-4"></i> 24/7 Emergency Fee:</span>
+                                    <span>+RM 50.00</span>
+                                </div>
+                                <div id="sum-promo-row" class="hidden flex justify-between text-gold-300 font-bold">
+                                    <span>Promo Discount (HOMECARE20):</span>
+                                    <span>-RM 20.00</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-white/15 flex items-baseline justify-between">
+                                <div>
+                                    <span class="text-xs text-slate-400 block">Estimated Total</span>
+                                    <span class="text-[11px] text-gold-300">No hidden charges</span>
+                                </div>
+                                <span id="sum-total-price" class="text-3xl font-extrabold text-gold-400">RM 120.00</span>
+                            </div>
+
+                            <div class="mt-5 p-3.5 rounded-2xl bg-white/10 text-xs text-slate-200 space-y-1.5">
+                                <p class="font-bold text-white flex items-center gap-1.5">
+                                    <i data-lucide="radio" class="w-4 h-4 text-emerald-400 animate-pulse"></i>
+                                    Direct Dispatch System
+                                </p>
+                                <p>Your order goes straight to our Company Operations Dashboard for immediate technician assignment.</p>
+                            </div>
+                        </div>
+
+                        <!-- Track Existing Order Card -->
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                            <h4 class="font-extrabold text-navy-900 text-base flex items-center gap-2">
+                                <i data-lucide="package-search" class="w-5 h-5 text-gold-600"></i>
+                                <span>Already Booked? Track Status</span>
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-1 mb-3">Enter your Tracking ID (e.g. HC-8821) to view real-time updates.</p>
+                            <div class="flex gap-2">
+                                <input type="text" id="quick-track-input" placeholder="e.g. HC-8821" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase font-mono focus:ring-2 focus:ring-navy-900 outline-none">
+                                <button onclick="quickTrackSubmit()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition cursor-pointer">
+                                    Track
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MEET OUR FOUNDERS & DEVELOPERS SECTION -->
+        <section id="founders-section" class="py-16 sm:py-24 bg-gradient-to-b from-white to-slate-100 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-navy-900 bg-gold-500/20 border border-gold-500/40 px-3.5 py-1 rounded-full">
+                        <i data-lucide="heart-handshake" class="w-4 h-4 text-gold-600"></i>
+                        <span>Built Together in Malaysia</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-3">Meet Our Founders & Developers</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        <strong>Home Care Service</strong> was proudly created and developed together by five dedicated Malaysian innovators united by one mission: <em>Care Today, Comfort Tomorrow</em>.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-gold-500/30">
+                    <!-- Left: Founders & Developers Photo (image_db809b.jpg) -->
+                    <div class="lg:col-span-6 space-y-3">
+                        <div class="relative rounded-3xl overflow-hidden border-4 border-navy-900 shadow-2xl group bg-navy-950">
+                            <img id="founders-team-img"
+                                 src=""
+                                 data-team-photo
+                                 alt="Home Care Service Founders and Developers from left to right: Imana, Grace, Chloe, Athlia, and Nazzatul"
+                                 class="w-full h-[360px] sm:h-[440px] object-cover object-center group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/15 to-transparent pointer-events-none"></div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                                <div>
+                                    <span class="px-2.5 py-1 rounded-md bg-gold-500 text-navy-950 text-[11px] font-extrabold uppercase">Co-Founders & System Developers (Left → Right)</span>
+                                    <p class="text-sm sm:text-base font-extrabold mt-1.5">Imana • Grace • Chloe • Athlia • Nazzatul</p>
+                                </div>
+                                <label class="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-navy-950 text-xs font-extrabold shadow cursor-pointer transition shrink-0">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5 text-gold-600"></i>
+                                    <span>Upload Photo</span>
+                                    <input type="file" accept="image/*" onchange="handleBrandImageUpload(event, 'team')" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Left-to-Right Position Strip Matching image_db809b.jpg -->
+                        <div class="grid grid-cols-5 gap-1.5 text-center">
+                            <div class="p-2 rounded-xl bg-navy-950 text-white border border-gold-400/40">
+                                <span class="block text-[10px] font-bold text-gold-300 uppercase">Far Left</span>
+                                <span class="block text-xs font-extrabold truncate">Imana</span>
+                            </div>
+                            <div class="p-2 rounded-xl bg-navy-950 text-white border border-gold-400/40">
+                                <span class="block text-[10px] font-bold text-gold-300 uppercase">After Imana</span>
+                                <span class="block text-xs font-extrabold truncate">Grace</span>
+                            </div>
+                            <div class="p-2 rounded-xl bg-navy-900 text-gold-300 border border-gold-400">
+                                <span class="block text-[10px] font-bold text-white uppercase">Middle</span>
+                                <span class="block text-xs font-extrabold truncate">Chloe</span>
+                            </div>
+                            <div class="p-2 rounded-xl bg-navy-950 text-white border border-gold-400/40">
+                                <span class="block text-[10px] font-bold text-gold-300 uppercase">Next Right</span>
+                                <span class="block text-xs font-extrabold truncate">Athlia</span>
+                            </div>
+                            <div class="p-2 rounded-xl bg-navy-950 text-white border border-gold-400/40">
+                                <span class="block text-[10px] font-bold text-gold-300 uppercase">Far Right</span>
+                                <span class="block text-xs font-extrabold truncate">Nazzatul</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Founders Story & Individual Cards Ordered Left-to-Right -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Five Minds, One Vision for Malaysian Homes</h3>
+                            <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+                                Together, <strong>Imana, Grace, Chloe, Athlia, and Nazzatul</strong> designed and built the entire Home Care Service platform—connecting families across Semenanjung, Sabah, and Sarawak with reliable household care while opening doors for Malaysians to earn certified skills and meaningful employment.
+                            </p>
+                        </div>
+
+                        <!-- 5 Developer / Co-Founder Cards Ordered Left-to-Right in Photo -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-navy-900 text-white border border-gold-400/40 shadow-sm">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="w-8 h-8 rounded-lg bg-gold-500 text-navy-950 font-extrabold text-xs flex items-center justify-center">01</span>
+                                    <span class="text-[10px] font-bold text-gold-300 uppercase">Far Left</span>
+                                </div>
+                                <p class="font-extrabold text-sm">Imana</p>
+                                <p class="text-[11px] text-gold-300">Co-Founder & Developer</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-900 text-white border border-gold-400/40 shadow-sm">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="w-8 h-8 rounded-lg bg-gold-500 text-navy-950 font-extrabold text-xs flex items-center justify-center">02</span>
+                                    <span class="text-[10px] font-bold text-gold-300 uppercase">After Imana</span>
+                                </div>
+                                <p class="font-extrabold text-sm">Grace</p>
+                                <p class="text-[11px] text-gold-300">Co-Founder & Developer</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-900 text-white border border-gold-400 shadow-sm">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="w-8 h-8 rounded-lg bg-gold-500 text-navy-950 font-extrabold text-xs flex items-center justify-center">03</span>
+                                    <span class="text-[10px] font-bold text-gold-300 uppercase">Middle</span>
+                                </div>
+                                <p class="font-extrabold text-sm">Chloe</p>
+                                <p class="text-[11px] text-gold-300">Co-Founder & Developer</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-900 text-white border border-gold-400/40 shadow-sm">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="w-8 h-8 rounded-lg bg-gold-500 text-navy-950 font-extrabold text-xs flex items-center justify-center">04</span>
+                                    <span class="text-[10px] font-bold text-gold-300 uppercase">Before Right</span>
+                                </div>
+                                <p class="font-extrabold text-sm">Athlia</p>
+                                <p class="text-[11px] text-gold-300">Co-Founder & Developer</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-900 text-white border border-gold-400/40 shadow-sm col-span-2 sm:col-span-2">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="w-8 h-8 rounded-lg bg-gold-500 text-navy-950 font-extrabold text-xs flex items-center justify-center">05</span>
+                                    <span class="text-[10px] font-bold text-gold-300 uppercase">Far Right</span>
+                                </div>
+                                <p class="font-extrabold text-sm">Nazzatul</p>
+                                <p class="text-[11px] text-gold-300">Co-Founder & Developer</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-gold-500/40 flex items-center gap-3">
+                            <img src="image_daa2e3.jpg"
+                                 data-brand-logo
+                                 onerror="handleLogoError(this)"
+                                 alt="Home Care Service Emblem"
+                                 class="w-16 h-12 object-contain bg-white rounded-xl p-1 border border-gold-400/40 shrink-0">
+                            <p class="text-xs text-navy-900 font-medium">
+                                <strong>"Care Today, Comfort Tomorrow"</strong> — Engineered with passion by Imana, Grace, Chloe, Athlia & Nazzatul to empower households and technicians nationwide.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 'JOIN US' — CAREER, TRAINING & CERTIFICATION PORTAL -->
+        <section id="join-us" class="py-16 sm:py-24 bg-navy-950 text-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Mission & Academy Info -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/30 text-gold-300 text-xs font-bold">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            <span>HOME CARE SERVICE ACADEMY & CAREERS (ALL MALAYSIA)</span>
+                        </div>
+
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                            No Certificate? No Experience? <span class="text-gold-400">We Train, Certify & Hire You.</span>
+                        </h2>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Home Care Service empowers Malaysians across <strong>Semenanjung, Sabah, and Sarawak</strong>. Whether you are a school leaver, career switcher, or experienced technician, our Training Academy sponsors your <strong>official skills certification (SKM / CIDB / Technical Trade)</strong> with paid hands-on training and guaranteed job placement!
+                        </p>
+
+                        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="w-9 h-9 rounded-lg bg-gold-500/20 text-gold-400 flex items-center justify-center mb-2.5">
+                                    <i data-lucide="file-badge" class="w-5 h-5"></i>
+                                </div>
+                                <h4 class="font-bold text-white text-sm">Sponsored Job Certification</h4>
+                                <p class="text-xs text-slate-400 mt-1">Earn recognized Malaysian trade & safety certificates while learning.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-2.5">
+                                    <i data-lucide="banknote" class="w-5 h-5"></i>
+                                </div>
+                                <h4 class="font-bold text-white text-sm">RM 1,800 – RM 4,500+ / mo</h4>
+                                <p class="text-xs text-slate-400 mt-1">Basic salary + EPF/SOCSO + Emergency dispatch bonuses.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <p class="text-xs font-bold uppercase tracking-wider text-gold-300 mb-2.5">Open Positions Nationwide:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold">Home Cleaning Specialist</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold">Aircond & Electrical Technician</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold">Plumbing & Handyman Specialist</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold">Customer Dispatch Coordinator</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Career & Training Application Form -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-gold-400/30">
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900">Apply for Job & Free Certification</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-6">Fill in your details below. Our HR & Training Team in your state will contact you via WhatsApp.</p>
+
+                            <form id="career-application-form" onsubmit="handleCareerSubmit(event)" class="space-y-4">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Full Name (As per MyKad) *</label>
+                                        <input type="text" id="job-name" required placeholder="e.g. Nurul Izzah / Kelvin Wong" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-navy-900 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp (+60) *</label>
+                                        <input type="tel" id="job-phone" required placeholder="e.g. 011-23456789" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-navy-900 outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Your State (Sabah, Sarawak & All MY) *</label>
+                                        <select id="job-state" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-navy-900 outline-none">
+                                            <option value="Sabah">Sabah</option>
+                                            <option value="Sarawak">Sarawak</option>
+                                            <option value="Labuan">W.P. Labuan</option>
+                                            <option value="Kuala Lumpur" selected>W.P. Kuala Lumpur</option>
+                                            <option value="Selangor">Selangor</option>
+                                            <option value="Johor">Johor</option>
+                                            <option value="Penang">Pulau Pinang (Penang)</option>
+                                            <option value="Perak">Perak</option>
+                                            <option value="Negeri Sembilan">Negeri Sembilan</option>
+                                            <option value="Melaka">Melaka</option>
+                                            <option value="Pahang">Pahang</option>
+                                            <option value="Terengganu">Terengganu</option>
+                                            <option value="Kelantan">Kelantan</option>
+                                            <option value="Kedah">Kedah</option>
+                                            <option value="Perlis">Perlis</option>
+                                            <option value="Putrajaya">W.P. Putrajaya</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Role / Trade *</label>
+                                        <select id="job-role" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-navy-900 outline-none">
+                                            <option value="Home Cleaning Specialist">Home Cleaning Specialist</option>
+                                            <option value="Aircond & Electrical Technician">Aircond & Electrical Technician</option>
+                                            <option value="Plumbing & Handyman Specialist">Plumbing & Handyman Specialist</option>
+                                            <option value="Pest Control & Garden Specialist">Pest Control & Garden Specialist</option>
+                                            <option value="Customer Support & Dispatch">Customer Support & Dispatch</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Training & Certification Path *</label>
+                                    <select id="job-experience" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium bg-amber-50/70 text-navy-950 focus:ring-2 focus:ring-navy-900 outline-none">
+                                        <option value="Needs Training & Certificate (Beginner)">No Experience — I want Paid Training & Official Certificate</option>
+                                        <option value="Has Basic Skills — Wants Certification">Basic Experience — I want Official Certification & Placement</option>
+                                        <option value="Certified & Experienced Technician">Already Certified & Experienced — Ready to Work</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tell Us Briefly About Yourself & District *</label>
+                                    <textarea id="job-bio" rows="2" required placeholder="e.g. Based in Sandakan, Sabah. Hardworking, own motorcycle, eager to learn aircond servicing." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-navy-900 outline-none"></textarea>
+                                </div>
+
+                                <button type="submit" id="submit-job-btn" class="w-full py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                                    <span>Submit Application to Home Care Service HR</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-navy-950 text-slate-300 py-12 border-t border-gold-500/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3.5">
+                    <div class="bg-white rounded-xl p-1.5 border border-gold-400/40 shrink-0">
+                        <img src="image_daa2e3.jpg"
+                             data-brand-logo
+                             onerror="handleLogoError(this)"
+                             alt="Home Care Service Logo"
+                             class="h-12 w-auto object-contain rounded-lg">
+                    </div>
+                    <div>
+                        <span class="text-white font-extrabold text-lg">Home Care Service Malaysia</span>
+                        <p class="text-xs text-gold-300">Care Today, Comfort Tomorrow • Semenanjung, Sabah & Sarawak</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Developed together by Imana, Grace, Chloe, Athlia & Nazzatul</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium">
+                    <a href="#services" class="hover:text-white transition">Services</a>
+                    <a href="#booking-section" class="hover:text-white transition">Book Now</a>
+                    <a href="#founders-section" class="hover:text-white transition">Founders</a>
+                    <button onclick="openTrackModal()" class="hover:text-white transition cursor-pointer">Track Order</button>
+                    <a href="#join-us" class="hover:text-white transition">Careers & Certification</a>
+                    <button onclick="requestCompanyPortal()" class="text-gold-400 hover:text-gold-300 font-bold cursor-pointer">Staff System Login →</button>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PORTAL 2: COMPANY SYSTEM PORTAL (OPERATIONS, DISPATCH & HR)           -->
+    <!-- ===================================================================== -->
+    <section id="company-portal" class="hidden min-h-screen bg-slate-100 pb-20">
+        <!-- Company System Sub-Header -->
+        <div class="bg-navy-950 text-white border-b border-gold-500/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="hidden sm:block bg-white rounded-2xl p-1.5 border border-gold-400 shrink-0">
+                            <img src="image_daa2e3.jpg"
+                                 data-brand-logo
+                                 onerror="handleLogoError(this)"
+                                 alt="Home Care Service Logo"
+                                 class="h-14 w-auto object-contain rounded-xl">
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-gold-500 text-navy-950 text-xs font-extrabold uppercase">Live Dispatch System</span>
+                                <span class="text-xs text-emerald-300 flex items-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    Live Operations Ready
+                                </span>
+                            </div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Home Care Service — Operations & HR Portal</h1>
+                            <p class="text-xs sm:text-sm text-slate-300">Manage customer orders across Semenanjung, Sabah & Sarawak, assign technicians, and review Academy applicants.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="seedDemoData()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-gold-300 border border-white/15 transition cursor-pointer flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Load Sample MY Orders</span>
+                        </button>
+                        <button onclick="switchPortal('customer')" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold transition cursor-pointer flex items-center gap-1.5">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            <span>View Public Website</span>
+                        </button>
+                        <button onclick="logoutCompanyPortal()" class="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-bold border border-red-400/30 transition cursor-pointer">
+                            Lock System
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Brand Media Manager Bar -->
+                <div class="mt-5 p-3.5 rounded-2xl bg-white/5 border border-gold-400/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                    <div class="flex items-center gap-2 text-gold-300">
+                        <i data-lucide="image" class="w-4 h-4 shrink-0"></i>
+                        <span><strong>Brand Media Uploader:</strong> Upload your official Company Logo or Founders Photo to preview and save immediately:</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer transition">
+                            <span>Upload Logo</span>
+                            <input type="file" accept="image/*" onchange="handleBrandImageUpload(event, 'logo')" class="hidden">
+                        </label>
+                        <label class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer transition">
+                            <span>Upload Founders Photo</span>
+                            <input type="file" accept="image/*" onchange="handleBrandImageUpload(event, 'team')" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- KPI Analytics Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-4">
+                        <p class="text-xs text-slate-300 font-medium">Total Customer Orders</p>
+                        <p id="stat-total-orders" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</p>
+                    </div>
+                    <div class="bg-red-500/20 backdrop-blur-sm border border-red-400/30 rounded-2xl p-4">
+                        <p class="text-xs text-red-200 font-medium flex items-center gap-1">
+                            <i data-lucide="siren" class="w-3.5 h-3.5"></i> Active Emergencies
+                        </p>
+                        <p id="stat-emergencies" class="text-2xl sm:text-3xl font-extrabold text-red-300 mt-1">0</p>
+                    </div>
+                    <div class="bg-gold-500/20 backdrop-blur-sm border border-gold-400/30 rounded-2xl p-4">
+                        <p class="text-xs text-gold-200 font-medium">Estimated Revenue (MYR)</p>
+                        <p id="stat-revenue" class="text-2xl sm:text-3xl font-extrabold text-gold-300 mt-1">RM 0</p>
+                    </div>
+                    <div class="bg-emerald-500/20 backdrop-blur-sm border border-emerald-400/30 rounded-2xl p-4">
+                        <p class="text-xs text-emerald-200 font-medium">Training & Job Applicants</p>
+                        <p id="stat-applicants" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Main Content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="inline-flex bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+                    <button id="tab-orders-btn" onclick="switchAdminTab('orders')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-navy-900 text-white transition cursor-pointer flex items-center gap-2">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                        <span>Customer Service Orders</span>
+                    </button>
+                    <button id="tab-hr-btn" onclick="switchAdminTab('hr')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-navy-900 transition cursor-pointer flex items-center gap-2">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        <span>Join Us & Training Academy</span>
+                        <span id="hr-count-pill" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs">0</span>
+                    </button>
+                </div>
+
+                <!-- Order Status Filter Pills -->
+                <div id="order-filters" class="flex flex-wrap items-center gap-2">
+                    <button onclick="setOrderFilter('ALL')" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white cursor-pointer" data-filter="ALL">All Orders</button>
+                    <button onclick="setOrderFilter('EMERGENCY')" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-red-600 border border-red-200 hover:bg-red-50 cursor-pointer" data-filter="EMERGENCY">🚨 Emergency Only</button>
+                    <button onclick="setOrderFilter('Pending')" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer" data-filter="Pending">Pending</button>
+                    <button onclick="setOrderFilter('Accepted')" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer" data-filter="Accepted">Accepted</button>
+                    <button onclick="setOrderFilter('Completed')" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer" data-filter="Completed">Completed</button>
+                </div>
+            </div>
+
+            <!-- TAB 1: ORDERS LIST -->
+            <div id="admin-orders-panel" class="space-y-4">
+                <div id="orders-container" class="grid gap-4"></div>
+            </div>
+
+            <!-- TAB 2: HR & TRAINING APPLICATIONS LIST -->
+            <div id="admin-hr-panel" class="hidden space-y-4">
+                <div id="applicants-container" class="grid md:grid-cols-2 gap-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS & TOAST NOTIFICATIONS                                          -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. Booking Receipt & Tracking ID Modal -->
+    <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 text-center relative">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold uppercase">Order Received Live</span>
+            <h3 class="text-2xl font-extrabold text-navy-900 mt-2">Booking Confirmed!</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Your request has been transmitted to our dispatch center. Save your Tracking ID below to monitor technician assignment.
+            </p>
+
+            <div class="my-5 p-4 rounded-2xl bg-slate-100 border border-slate-200">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Your Official Tracking ID</span>
+                <div class="flex items-center justify-center gap-2 mt-1">
+                    <span id="receipt-tracking-id" class="text-3xl font-mono font-extrabold text-navy-900">HC-0000</span>
+                    <button onclick="copyTrackingId()" class="p-2 rounded-lg bg-white hover:bg-slate-200 text-slate-700 shadow-sm cursor-pointer" title="Copy ID">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p id="receipt-summary-text" class="text-xs text-slate-600 mt-2 font-medium"></p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="closeReceiptModal()" class="flex-1 py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer">
+                    Done
+                </button>
+                <button onclick="closeReceiptModal(); requestCompanyPortal();" class="flex-1 py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-gold-400"></i>
+                    <span>View in Company System</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Track Order Lookup Modal -->
+    <div id="track-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+            <button onclick="closeTrackModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900 flex items-center gap-2">
+                <i data-lucide="package-search" class="w-6 h-6 text-gold-600"></i>
+                <span>Live Order Tracker</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Enter your Tracking ID (e.g., HC-8821) to check real-time status.</p>
+
+            <div class="flex gap-2 mt-4">
+                <input type="text" id="modal-track-input" placeholder="Enter Tracking ID (e.g. HC-8821)" class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm uppercase font-mono focus:ring-2 focus:ring-navy-900 outline-none">
+                <button onclick="lookupOrderStatus()" class="px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition cursor-pointer">
+                    Search
+                </button>
+            </div>
+
+            <div id="track-result-box" class="mt-5 hidden"></div>
+        </div>
+    </div>
+
+    <!-- 3. Company System Login Modal -->
+    <div id="company-login-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-gold-400 relative">
+            <button onclick="closeLoginModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="bg-white rounded-2xl p-2 border border-gold-400/40 shadow-sm w-44 mb-4">
+                <img src="image_daa2e3.jpg"
+                     data-brand-logo
+                     onerror="handleLogoError(this)"
+                     alt="Home Care Service Logo"
+                     class="w-full h-auto object-contain rounded-xl">
+            </div>
+            <h3 class="text-2xl font-extrabold text-navy-900">Company Operations Login</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Restricted to Home Care Service Dispatchers, Supervisors & Founders.</p>
+
+            <form onsubmit="handleStaffLogin(event)" class="space-y-4 mt-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Staff ID</label>
+                    <input type="text" id="staff-id-input" value="ADMIN-MY01" required class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-mono font-bold bg-slate-50 focus:ring-2 focus:ring-navy-900 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Access PIN</label>
+                    <input type="password" id="staff-pin-input" value="2026" required class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-mono font-bold bg-slate-50 focus:ring-2 focus:ring-navy-900 outline-none">
+                </div>
+
+                <div class="p-3 rounded-xl bg-amber-50 border border-gold-500/40 text-xs text-navy-900">
+                    <strong>Demo Access Pre-filled:</strong> Click "Access System Dashboard" below to test accepting orders and managing applicants immediately.
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-sm shadow-lg transition cursor-pointer">
+                    Access System Dashboard →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ===================================================================== -->
+    <!-- SELF-CONTAINED APPLICATION LOGIC (ZERO EXTERNAL DEPENDENCY BLOCKS)    -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. CUSTOM INLINE SVG FALLBACK DATA URIS (GUARANTEES INSTANT RENDERING)
+        // ---------------------------------------------------------------------
+        const OFFICIAL_LOGO_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+                <defs>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F7DC88"/>
+                        <stop offset="50%" stop-color="#D49A2A"/>
+                        <stop offset="100%" stop-color="#9E6B12"/>
+                    </linearGradient>
+                    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#17469E"/>
+                        <stop offset="100%" stop-color="#071E4A"/>
+                    </linearGradient>
+                </defs>
+                <rect width="640" height="360" rx="24" fill="#FFFFFF"/>
+                <!-- Gold Swoosh Halo -->
+                <path d="M165 165 C115 110, 180 35, 290 42 C210 55, 165 110, 195 160 Z" fill="url(#goldGrad)"/>
+                <path d="M445 140 C515 125, 555 160, 545 205 C538 175, 502 155, 445 162 Z" fill="url(#goldGrad)"/>
+                <!-- Roof -->
+                <path d="M185 115 L320 26 L455 115 L440 132 L320 53 L200 132 Z" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="3"/>
+                <!-- Chimney & Heart Smoke -->
+                <rect x="402" y="54" width="22" height="36" rx="3" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="2"/>
+                <path d="M413 42 C403 28, 386 35, 396 47 L413 60 L430 47 C440 35, 423 28, 413 42 Z" fill="none" stroke="url(#goldGrad)" stroke-width="3.5"/>
+                <!-- House Window -->
+                <rect x="307" y="72" width="11" height="11" fill="url(#navyGrad)"/>
+                <rect x="322" y="72" width="11" height="11" fill="url(#navyGrad)"/>
+                <rect x="307" y="87" width="11" height="11" fill="url(#navyGrad)"/>
+                <rect x="322" y="87" width="11" height="11" fill="url(#navyGrad)"/>
+                <!-- Golden Heart & Family Silhouette -->
+                <path d="M320 112 C292 84, 248 104, 264 142 C275 166, 320 190, 320 190 C320 190, 365 166, 376 142 C392 104, 348 84, 320 112 Z" fill="none" stroke="url(#goldGrad)" stroke-width="7"/>
+                <circle cx="305" cy="134" r="12" fill="url(#navyGrad)"/>
+                <path d="M286 172 C286 154, 324 154, 324 172 Z" fill="url(#navyGrad)"/>
+                <circle cx="336" cy="144" r="10" fill="url(#navyGrad)"/>
+                <path d="M320 176 C320 160, 352 160, 352 176 Z" fill="url(#navyGrad)"/>
+                <!-- Caring Hands -->
+                <path d="M185 130 C192 175, 245 196, 316 196 C270 185, 225 164, 202 126 C195 120, 185 123, 185 130 Z" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                <path d="M455 130 C448 175, 395 196, 324 196 C370 185, 415 164, 438 126 C445 120, 455 123, 455 130 Z" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                <!-- Main Typography -->
+                <text x="320" y="252" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="60" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="1.5">Home Care</text>
+                <text x="320" y="298" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="42" fill="url(#navyGrad)">Service</text>
+                <!-- Tagline & Gold Dividers -->
+                <line x1="95" y1="286" x2="215" y2="286" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+                <line x1="425" y1="286" x2="545" y2="286" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+                <text x="320" y="330" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#0B2D6B">Care Today, Comfort Tomorrow</text>
+                <path d="M180 348 Q320 334 460 348" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        `);
+
+        const FOUNDERS_TEAM_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+                <defs>
+                    <linearGradient id="bgTeam" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#051536"/>
+                        <stop offset="55%" stop-color="#0B2D6B"/>
+                        <stop offset="100%" stop-color="#17469E"/>
+                    </linearGradient>
+                    <linearGradient id="goldBadge" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F7DC88"/>
+                        <stop offset="100%" stop-color="#D49A2A"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="500" fill="url(#bgTeam)"/>
+                <circle cx="400" cy="180" r="240" fill="rgba(212,154,42,0.14)"/>
+                <line x1="70" y1="365" x2="730" y2="365" stroke="rgba(247,220,136,0.25)" stroke-width="2" stroke-dasharray="6 6"/>
+
+                <!-- 1. Far Left: Imana (Lab Coat + Hijab + Peace Sign) -->
+                <g transform="translate(38, 120)">
+                    <path d="M22 205 L22 145 C22 124, 108 124, 108 145 L108 205 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M52 128 L65 162 L78 128 Z" fill="#1E3A8A"/>
+                    <ellipse cx="65" cy="82" rx="34" ry="40" fill="#1E40AF" stroke="url(#goldBadge)" stroke-width="3.5"/>
+                    <ellipse cx="65" cy="85" rx="22" ry="26" fill="#F3C69F"/>
+                    <circle cx="57" cy="83" r="2.5" fill="#0F172A"/>
+                    <circle cx="73" cy="83" r="2.5" fill="#0F172A"/>
+                    <path d="M59 95 Q65 101 71 95" fill="none" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Peace Sign Gesture -->
+                    <line x1="104" y1="145" x2="112" y2="108" stroke="#F3C69F" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="112" y1="108" x2="104" y2="86" stroke="#F3C69F" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="112" y1="108" x2="120" y2="88" stroke="#F3C69F" stroke-width="4.5" stroke-linecap="round"/>
+                    <rect x="20" y="214" width="90" height="28" rx="14" fill="url(#goldBadge)"/>
+                    <text x="65" y="233" text-anchor="middle" fill="#051536" font-family="sans-serif" font-weight="800" font-size="13">IMANA</text>
+                </g>
+
+                <!-- 2. After Imana: Grace (Lab Coat + Glasses + Peace Sign) -->
+                <g transform="translate(184, 106)">
+                    <path d="M22 219 L22 156 C22 135, 108 135, 108 156 L108 219 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+                    <path d="M54 138 L65 170 L76 138 Z" fill="#0F172A"/>
+                    <path d="M36 74 C36 40, 94 40, 94 74 L94 106 L36 106 Z" fill="#1E293B"/>
+                    <ellipse cx="65" cy="82" rx="23" ry="27" fill="#F6D0B1"/>
+                    <rect x="44" y="75" width="18" height="11" rx="3" fill="none" stroke="#334155" stroke-width="2"/>
+                    <rect x="68" y="75" width="18" height="11" rx="3" fill="none" stroke="#334155" stroke-width="2"/>
+                    <line x1="62" y1="80" x2="68" y2="80" stroke="#334155" stroke-width="2"/>
+                    <path d="M59 95 Q65 99 71 95" fill="none" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Peace Sign Gesture -->
+                    <line x1="25" y1="154" x2="18" y2="116" stroke="#F6D0B1" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="18" y1="116" x2="11" y2="94" stroke="#F6D0B1" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="18" y1="116" x2="26" y2="96" stroke="#F6D0B1" stroke-width="4.5" stroke-linecap="round"/>
+                    <rect x="20" y="228" width="90" height="28" rx="14" fill="url(#goldBadge)"/>
+                    <text x="65" y="247" text-anchor="middle" fill="#051536" font-family="sans-serif" font-weight="800" font-size="13">GRACE</text>
+                </g>
+
+                <!-- 3. Middle: Chloe (Lab Coat + Glasses + Smile + Peace Sign) -->
+                <g transform="translate(335, 92)">
+                    <path d="M20 233 L20 168 C20 146, 110 146, 110 168 L110 233 Z" fill="#FFFFFF" stroke="url(#goldBadge)" stroke-width="2.5"/>
+                    <circle cx="94" cy="184" r="6" fill="#38BDF8"/>
+                    <circle cx="103" cy="180" r="5" fill="#FACC15"/>
+                    <circle cx="99" cy="190" r="5" fill="#F87171"/>
+                    <path d="M36 72 C36 36, 94 36, 94 72 L94 114 L36 114 Z" fill="#1E293B"/>
+                    <ellipse cx="65" cy="80" rx="23" ry="27" fill="#F7D5BA"/>
+                    <rect x="44" y="73" width="18" height="11" rx="3" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+                    <rect x="68" y="73" width="18" height="11" rx="3" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+                    <line x1="62" y1="78" x2="68" y2="78" stroke="#1E293B" stroke-width="2.2"/>
+                    <path d="M57 93 Q65 101 73 93" fill="none" stroke="#9A3412" stroke-width="2.4" stroke-linecap="round"/>
+                    <!-- Peace Sign Gesture -->
+                    <line x1="22" y1="162" x2="14" y2="124" stroke="#F7D5BA" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="14" y1="124" x2="7" y2="102" stroke="#F7D5BA" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="14" y1="124" x2="22" y2="104" stroke="#F7D5BA" stroke-width="4.5" stroke-linecap="round"/>
+                    <rect x="15" y="242" width="100" height="30" rx="15" fill="url(#goldBadge)"/>
+                    <text x="65" y="262" text-anchor="middle" fill="#051536" font-family="sans-serif" font-weight="800" font-size="14">CHLOE</text>
+                </g>
+
+                <!-- 4. Next to Right: Athlia (Lab Coat + Navy Hijab + Smile) -->
+                <g transform="translate(486, 108)">
+                    <path d="M22 217 L22 154 C22 133, 108 133, 108 154 L108 217 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+                    <circle cx="92" cy="170" r="6" fill="#38BDF8"/>
+                    <circle cx="101" cy="166" r="5" fill="#FACC15"/>
+                    <ellipse cx="65" cy="82" rx="35" ry="42" fill="#172554" stroke="url(#goldBadge)" stroke-width="3.5"/>
+                    <ellipse cx="65" cy="86" rx="22" ry="26" fill="#F3C69F"/>
+                    <circle cx="57" cy="84" r="2.5" fill="#0F172A"/>
+                    <circle cx="73" cy="84" r="2.5" fill="#0F172A"/>
+                    <path d="M58 96 Q65 103 72 96" fill="none" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="20" y="226" width="90" height="28" rx="14" fill="url(#goldBadge)"/>
+                    <text x="65" y="245" text-anchor="middle" fill="#051536" font-family="sans-serif" font-weight="800" font-size="13">ATHLIA</text>
+                </g>
+
+                <!-- 5. Far Right: Nazzatul (Lab Coat + Black Hijab) -->
+                <g transform="translate(632, 122)">
+                    <path d="M22 203 L22 142 C22 121, 108 121, 108 142 L108 203 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+                    <ellipse cx="65" cy="80" rx="35" ry="42" fill="#0F172A" stroke="url(#goldBadge)" stroke-width="3.5"/>
+                    <ellipse cx="65" cy="84" rx="22" ry="26" fill="#EEBE96"/>
+                    <circle cx="57" cy="82" r="2.5" fill="#0F172A"/>
+                    <circle cx="73" cy="82" r="2.5" fill="#0F172A"/>
+                    <path d="M59 95 Q65 100 71 95" fill="none" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="15" y="212" width="100" height="28" rx="14" fill="url(#goldBadge)"/>
+                    <text x="65" y="231" text-anchor="middle" fill="#051536" font-family="sans-serif" font-weight="800" font-size="13">NAZZATUL</text>
+                </g>
+
+                <rect x="185" y="30" width="430" height="36" rx="18" fill="url(#goldBadge)"/>
+                <text x="400" y="53" text-anchor="middle" fill="#051536" font-family="sans-serif" font-weight="800" font-size="13" letter-spacing="0.8">HOME CARE SERVICE FOUNDING TEAM • LEFT TO RIGHT</text>
+            </svg>
+        `);
+
+        function handleLogoError(img) {
+            const customLogo = localStorage.getItem('hcs_custom_logo');
+            img.onerror = null;
+            img.src = customLogo || OFFICIAL_LOGO_SVG;
+        }
+
+        function handleTeamPhotoError(img) {
+            const customTeam = localStorage.getItem('hcs_custom_team');
+            img.onerror = null;
+            img.src = customTeam || FOUNDERS_TEAM_SVG;
+        }
+
+        function applySavedBrandMedia() {
+            const customLogo = localStorage.getItem('hcs_custom_logo');
+            const customTeam = localStorage.getItem('hcs_custom_team');
+            document.querySelectorAll('[data-brand-logo]').forEach(el => {
+                el.src = customLogo || OFFICIAL_LOGO_SVG;
+            });
+            document.querySelectorAll('[data-team-photo]').forEach(el => {
+                el.src = customTeam || FOUNDERS_TEAM_SVG;
+            });
+        }
+
+        function handleTeamPhotoError(img) {
+            const customTeam = localStorage.getItem('hcs_custom_team');
+            img.onerror = null;
+            img.src = customTeam || FOUNDERS_TEAM_SVG;
+        }
+
+        function applySavedBrandMedia() {
+            const customLogo = localStorage.getItem('hcs_custom_logo');
+            const customTeam = localStorage.getItem('hcs_custom_team');
+            if (customLogo) {
+                document.querySelectorAll('[data-brand-logo]').forEach(el => { el.src = customLogo; });
+            }
+            if (customTeam) {
+                document.querySelectorAll('[data-team-photo]').forEach(el => { el.src = customTeam; });
+            }
+        }
+
+        function handleBrandImageUpload(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                if (type === 'logo') {
+                    localStorage.setItem('hcs_custom_logo', dataUrl);
+                    document.querySelectorAll('[data-brand-logo]').forEach(el => { el.src = dataUrl; });
+                    showToast('Official Company Logo updated across both portals!', 'success');
+                } else {
+                    localStorage.setItem('hcs_custom_team', dataUrl);
+                    document.querySelectorAll('[data-team-photo]').forEach(el => { el.src = dataUrl; });
+                    showToast('Founders & Developers team photo updated!', 'success');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. SERVICE CATALOG & PRICING DATA
+        // ---------------------------------------------------------------------
+        const SERVICES_DATA = [
+            {
+                id: 'cleaning',
+                name: 'Deep Home Cleaning',
+                basePrice: 120,
+                icon: 'sparkles',
+                badge: 'Most Popular',
+                desc: 'Full house vacuuming, mopping, kitchen degreasing, bathroom scrubbing & window wiping.'
+            },
+            {
+                id: 'aircond',
+                name: 'Aircond & Electrical',
+                basePrice: 90,
+                icon: 'wind',
+                badge: 'Certified Techs',
+                desc: 'Chemical wash, gas top-up, water leak fix, DB box troubleshooting & wiring repair.'
+            },
+            {
+                id: 'plumbing',
+                name: 'Plumbing & Leak Repair',
+                basePrice: 110,
+                icon: 'wrench',
+                badge: '24/7 Urgent Ready',
+                desc: 'Burst pipes, clogged sinks/toilets, water pump replacement & roof leak sealing.'
+            },
+            {
+                id: 'pest',
+                name: 'Eco Pest Control',
+                basePrice: 150,
+                icon: 'bug',
+                badge: 'Child & Pet Safe',
+                desc: 'Targeted termite baiting, cockroach, ant, bedbug & rodent eradication with warranty.'
+            },
+            {
+                id: 'painting',
+                name: 'Painting & Handyman',
+                basePrice: 140,
+                icon: 'paint-roller',
+                badge: 'Neat Finish',
+                desc: 'Interior/exterior wall repainting, door lock replacement, TV mounting & furniture assembly.'
+            },
+            {
+                id: 'appliance',
+                name: 'Home Appliance Repair',
+                basePrice: 95,
+                icon: 'cpu',
+                badge: 'On-Site Fix',
+                desc: 'Washing machine, refrigerator, water heater & kitchen hood diagnostics and parts.'
+            },
+            {
+                id: 'garden',
+                name: 'Lawn & Garden Care',
+                basePrice: 85,
+                icon: 'trees',
+                badge: 'Outdoor Care',
+                desc: 'Grass cutting, tree trimming, garden waste disposal & patio pressure washing.'
+            },
+            {
+                id: 'sanitization',
+                name: 'Home & Office Sanitization',
+                basePrice: 130,
+                icon: 'shield-plus',
+                badge: 'Hospital Grade',
+                desc: 'ULV misting disinfection for homes, nurseries, offices & post-renovation spaces.'
+            }
+        ];
+
+        const PROPERTY_FEES = {
+            condo: 0,
+            terrace: 20,
+            semid: 50,
+            office: 40
+        };
+
+        // ---------------------------------------------------------------------
+        // 3. LOCAL PERSISTENT DATABASE (ORDERS & APPLICANTS)
+        // ---------------------------------------------------------------------
+        let ordersStore = [];
+        let applicantsStore = [];
+        let currentOrderFilter = 'ALL';
+        let isCompanyAuthenticated = false;
+        let promoApplied = false;
+
+        function loadLocalDatabase() {
+            try {
+                const savedOrders = localStorage.getItem('hcs_orders_v2');
+                const savedApps = localStorage.getItem('hcs_applicants_v2');
+                ordersStore = savedOrders ? JSON.parse(savedOrders) : [];
+                applicantsStore = savedApps ? JSON.parse(savedApps) : [];
+                if (ordersStore.length === 0 && applicantsStore.length === 0) {
+                    seedDemoData(true);
+                }
+            } catch (e) {
+                ordersStore = [];
+                applicantsStore = [];
+            }
+            updateAdminDashboardUI();
+        }
+
+        function saveLocalDatabase() {
+            localStorage.setItem('hcs_orders_v2', JSON.stringify(ordersStore));
+            localStorage.setItem('hcs_applicants_v2', JSON.stringify(applicantsStore));
+            updateAdminDashboardUI();
+        }
+
+        function seedDemoData(silent = false) {
+            const sampleOrders = [
+                {
+                    id: 'ord-1',
+                    trackingId: 'HC-8821',
+                    serviceId: 'plumbing',
+                    serviceName: 'Plumbing & Leak Repair',
+                    propertyType: 'terrace',
+                    isEmergency: true,
+                    state: 'Sabah',
+                    city: 'Kota Kinabalu 88000',
+                    date: new Date().toISOString().split('T')[0],
+                    timeSlot: 'Immediate / ASAP (Emergency)',
+                    customerName: 'Jason Lim',
+                    phone: '016-8321940',
+                    address: 'No. 18, Lorong Lintas Jaya, Luyang, Kota Kinabalu — Main kitchen pipe burst!',
+                    totalPrice: 180,
+                    status: 'Pending',
+                    assignedTech: '',
+                    createdAt: Date.now() - 1800000
+                },
+                {
+                    id: 'ord-2',
+                    trackingId: 'HC-7419',
+                    serviceId: 'aircond',
+                    serviceName: 'Aircond & Electrical',
+                    propertyType: 'condo',
+                    isEmergency: false,
+                    state: 'Selangor',
+                    city: 'Petaling Jaya 47400',
+                    date: new Date().toISOString().split('T')[0],
+                    timeSlot: 'Afternoon (1:00 PM - 5:00 PM)',
+                    customerName: 'Puan Faridah Binti Osman',
+                    phone: '012-6749012',
+                    address: 'Unit B-12-04, Tropicana Avenue, PJ — 2 units chemical wash.',
+                    totalPrice: 180,
+                    status: 'Accepted',
+                    assignedTech: 'En. Hafiz (Tech #MY-104)',
+                    createdAt: Date.now() - 5400000
+                },
+                {
+                    id: 'ord-3',
+                    trackingId: 'HC-5190',
+                    serviceId: 'cleaning',
+                    serviceName: 'Deep Home Cleaning',
+                    propertyType: 'semid',
+                    isEmergency: false,
+                    state: 'Sarawak',
+                    city: 'Kuching 93350',
+                    date: new Date().toISOString().split('T')[0],
+                    timeSlot: 'Morning (9:00 AM - 12:00 PM)',
+                    customerName: 'Dr. Melissa Bong',
+                    phone: '019-8842210',
+                    address: 'No. 42, Jalan Song, Tabuan Jaya, Kuching — Move-in deep cleaning.',
+                    totalPrice: 170,
+                    status: 'Completed',
+                    assignedTech: 'Team Borneo Clean #SWK-03',
+                    createdAt: Date.now() - 14400000
+                }
+            ];
+
+            const sampleApplicants = [
+                {
+                    id: 'app-1',
+                    name: 'Mohd Syafiq Bin Roslan',
+                    phone: '011-39481022',
+                    state: 'Sabah',
+                    role: 'Aircond & Electrical Technician',
+                    experiencePath: 'Needs Training & Certificate (Beginner)',
+                    bio: 'Based in Sandakan, Sabah. 21 years old, SPM graduate, eager to join paid training and earn SKM certificate.',
+                    status: 'Training Enrolled',
+                    createdAt: Date.now() - 3600000
+                },
+                {
+                    id: 'app-2',
+                    name: 'Vanessa Tan Mei Ling',
+                    phone: '014-6219983',
+                    state: 'Sarawak',
+                    role: 'Customer Support & Dispatch',
+                    experiencePath: 'Has Basic Skills — Wants Certification',
+                    bio: 'Based in Miri, Sarawak. Fluent in BM, English & Mandarin. Ready for immediate dispatch coordinator role.',
+                    status: 'New Applicant',
+                    createdAt: Date.now() - 7200000
+                }
+            ];
+
+            if (silent) {
+                ordersStore = sampleOrders;
+                applicantsStore = sampleApplicants;
+            } else {
+                ordersStore = [...sampleOrders, ...ordersStore];
+                applicantsStore = [...sampleApplicants, ...applicantsStore];
+                showToast('Loaded sample orders & applicants from Sabah, Sarawak & Selangor!', 'success');
+            }
+            saveLocalDatabase();
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. UI RENDERING & INTERACTIONS (CUSTOMER PORTAL)
+        // ---------------------------------------------------------------------
+        function renderServiceCards() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = SERVICES_DATA.map(srv => `
+                <div onclick="selectServiceForBooking('${srv.id}')" class="group bg-white rounded-3xl p-6 border border-slate-200 hover:border-gold-500 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950 flex items-center justify-center transition">
+                                <i data-lucide="${srv.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-navy-900">${srv.badge}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-gold-600 transition">${srv.name}</h3>
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">${srv.desc}</p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block">Starts From</span>
+                            <span class="text-xl font-extrabold text-navy-900">RM ${srv.basePrice}</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-extrabold text-gold-600 group-hover:translate-x-1 transition">
+                            Book <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateHeroEstimator() {
+            const srvId = document.getElementById('hero-calc-service').value;
+            const isEmerg = document.getElementById('hero-calc-emergency').checked;
+            const srv = SERVICES_DATA.find(s => s.id === srvId) || SERVICES_DATA[0];
+            const total = srv.basePrice + (isEmerg ? 50 : 0);
+            document.getElementById('hero-calc-price').textContent = `RM ${total}`;
+        }
+
+        function transferHeroToBooking() {
+            const srvId = document.getElementById('hero-calc-service').value;
+            const isEmerg = document.getElementById('hero-calc-emergency').checked;
+            document.getElementById('book-service').value = srvId;
+            document.getElementById('book-emergency').checked = isEmerg;
+            if (isEmerg) {
+                document.getElementById('book-time').value = 'Immediate / ASAP (Emergency)';
+            }
+            calculateBookingTotal();
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectServiceForBooking(srvId) {
+            document.getElementById('book-service').value = srvId;
+            calculateBookingTotal();
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+            showToast('Service selected! Complete your details below.', 'info');
+        }
+
+        function bookEmergencyQuick() {
+            document.getElementById('book-emergency').checked = true;
+            document.getElementById('book-time').value = 'Immediate / ASAP (Emergency)';
+            calculateBookingTotal();
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+            showToast('24/7 Emergency Dispatch enabled (+RM 50 priority fee).', 'warning');
+        }
+
+        function calculateBookingTotal() {
+            const srvId = document.getElementById('book-service').value;
+            const propType = document.getElementById('book-property').value;
+            const isEmerg = document.getElementById('book-emergency').checked;
+
+            const srv = SERVICES_DATA.find(s => s.id === srvId) || SERVICES_DATA[0];
+            const propFee = PROPERTY_FEES[propType] || 0;
+            const emergFee = isEmerg ? 50 : 0;
+            const discount = promoApplied ? 20 : 0;
+            const total = Math.max(0, srv.basePrice + propFee + emergFee - discount);
+
+            document.getElementById('sum-service-name').textContent = srv.name;
+            document.getElementById('sum-base-price').textContent = `RM ${srv.basePrice.toFixed(2)}`;
+            document.getElementById('sum-prop-price').textContent = `RM ${propFee.toFixed(2)}`;
+
+            const emergRow = document.getElementById('sum-emergency-row');
+            const emergBox = document.getElementById('emergency-box');
+            if (isEmerg) {
+                emergRow.classList.remove('hidden');
+                emergBox.classList.add('border-red-500', 'bg-red-50/70');
+                emergBox.classList.remove('border-slate-200', 'bg-slate-50');
+            } else {
+                emergRow.classList.add('hidden');
+                emergBox.classList.remove('border-red-500', 'bg-red-50/70');
+                emergBox.classList.add('border-slate-200', 'bg-slate-50');
+            }
+
+            const promoRow = document.getElementById('sum-promo-row');
+            if (promoApplied) {
+                promoRow.classList.remove('hidden');
+            } else {
+                promoRow.classList.add('hidden');
+            }
+
+            document.getElementById('sum-total-price').textContent = `RM ${total.toFixed(2)}`;
+            return total;
+        }
+
+        function applyPromoToBooking() {
+            const code = document.getElementById('book-promo').value.trim().toUpperCase();
+            if (code === 'HOMECARE20') {
+                promoApplied = true;
+                calculateBookingTotal();
+                showToast('Promo code HOMECARE20 applied! RM 20 deducted.', 'success');
+            } else {
+                promoApplied = false;
+                calculateBookingTotal();
+                showToast('Invalid promo code. Try HOMECARE20 for RM20 off.', 'error');
+            }
+        }
+
+        function copyPromoCode() {
+            copyToClipboard('HOMECARE20');
+            document.getElementById('book-promo').value = 'HOMECARE20';
+            showToast('Copied HOMECARE20 to clipboard!', 'success');
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const srvId = document.getElementById('book-service').value;
+            const srv = SERVICES_DATA.find(s => s.id === srvId) || SERVICES_DATA[0];
+            const trackingId = 'HC-' + Math.floor(1000 + Math.random() * 9000);
+            const totalPrice = calculateBookingTotal();
+
+            const newOrder = {
+                id: 'ord-' + Date.now(),
+                trackingId,
+                serviceId: srv.id,
+                serviceName: srv.name,
+                propertyType: document.getElementById('book-property').value,
+                isEmergency: document.getElementById('book-emergency').checked,
+                state: document.getElementById('book-state').value,
+                city: document.getElementById('book-city').value.trim(),
+                date: document.getElementById('book-date').value,
+                timeSlot: document.getElementById('book-time').value,
+                customerName: document.getElementById('book-name').value.trim(),
+                phone: document.getElementById('book-phone').value.trim(),
+                address: document.getElementById('book-address').value.trim(),
+                totalPrice,
+                status: 'Pending',
+                assignedTech: '',
+                createdAt: Date.now()
+            };
+
+            ordersStore.unshift(newOrder);
+            saveLocalDatabase();
+
+            // Show confirmation receipt modal
+            document.getElementById('receipt-tracking-id').textContent = trackingId;
+            document.getElementById('receipt-summary-text').textContent =
+                `${newOrder.serviceName} • ${newOrder.city}, ${newOrder.state} • Est. RM ${newOrder.totalPrice.toFixed(2)}`;
+            document.getElementById('receipt-modal').classList.remove('hidden');
+
+            // Reset form
+            document.getElementById('customer-booking-form').reset();
+            setDefaultBookingDate();
+            promoApplied = false;
+            calculateBookingTotal();
+            lucide.createIcons();
+        }
+
+        function handleCareerSubmit(event) {
+            event.preventDefault();
+            const newApplicant = {
+                id: 'app-' + Date.now(),
+                name: document.getElementById('job-name').value.trim(),
+                phone: document.getElementById('job-phone').value.trim(),
+                state: document.getElementById('job-state').value,
+                role: document.getElementById('job-role').value,
+                experiencePath: document.getElementById('job-experience').value,
+                bio: document.getElementById('job-bio').value.trim(),
+                status: 'New Applicant',
+                createdAt: Date.now()
+            };
+
+            applicantsStore.unshift(newApplicant);
+            saveLocalDatabase();
+            document.getElementById('career-application-form').reset();
+            showToast(`Application received, ${newApplicant.name}! Our ${newApplicant.state} HR team will contact you.`, 'success');
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. LIVE ORDER TRACKING MODAL LOGIC
+        // ---------------------------------------------------------------------
+        function openTrackModal(prefillId = '') {
+            document.getElementById('track-modal').classList.remove('hidden');
+            if (prefillId) {
+                document.getElementById('modal-track-input').value = prefillId;
+                lookupOrderStatus();
+            }
+        }
+
+        function closeTrackModal() {
+            document.getElementById('track-modal').classList.add('hidden');
+        }
+
+        function quickTrackSubmit() {
+            const val = document.getElementById('quick-track-input').value.trim();
+            openTrackModal(val);
+        }
+
+        function lookupOrderStatus() {
+            const query = document.getElementById('modal-track-input').value.trim().toUpperCase();
+            const resultBox = document.getElementById('track-result-box');
+            resultBox.classList.remove('hidden');
+
+            if (!query) {
+                resultBox.innerHTML = `<p class="text-xs text-red-600 font-bold">Please enter a valid Tracking ID (e.g., HC-8821).</p>`;
+                return;
+            }
+
+            const found = ordersStore.find(o => o.trackingId.toUpperCase() === query);
+            if (!found) {
+                resultBox.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-800">
+                        No order found with Tracking ID <strong>${query}</strong>. Try <strong>HC-8821</strong> or <strong>HC-7419</strong> to preview live status.
+                    </div>`;
+                return;
+            }
+
+            const statusBadge = {
+                'Pending': 'bg-amber-100 text-amber-800',
+                'Accepted': 'bg-blue-100 text-blue-800',
+                'Completed': 'bg-emerald-100 text-emerald-800',
+                'Cancelled': 'bg-slate-200 text-slate-700'
+            }[found.status] || 'bg-slate-100 text-slate-800';
+
+            resultBox.innerHTML = `
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs sm:text-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono font-extrabold text-navy-900 text-base">${found.trackingId}</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold ${statusBadge}">${found.status}</span>
+                    </div>
+                    <p class="font-bold text-navy-900">${found.serviceName} ${found.isEmergency ? '🚨 (24/7 Emergency)' : ''}</p>
+                    <p class="text-slate-600"><strong>Location:</strong> ${found.city}, ${found.state}</p>
+                    <p class="text-slate-600"><strong>Schedule:</strong> ${found.date} • ${found.timeSlot}</p>
+                    <p class="text-slate-600"><strong>Assigned Team:</strong> ${found.assignedTech || 'Assigning nearest certified specialist...'}</p>
+                    <p class="font-extrabold text-navy-900 pt-1 border-t border-slate-200">Estimated Total: RM ${Number(found.totalPrice).toFixed(2)}</p>
+                </div>`;
+        }
+
+        function closeReceiptModal() {
+            document.getElementById('receipt-modal').classList.add('hidden');
+        }
+
+        function copyTrackingId() {
+            const id = document.getElementById('receipt-tracking-id').textContent;
+            copyToClipboard(id);
+            showToast(`Tracking ID ${id} copied!`, 'success');
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. DUAL PORTAL SWITCHING & COMPANY OPERATIONS DASHBOARD
+        // ---------------------------------------------------------------------
+        function switchPortal(portal) {
+            const custPortal = document.getElementById('customer-portal');
+            const compPortal = document.getElementById('company-portal');
+            const custLinks = document.getElementById('customer-nav-links');
+            const btnCust = document.getElementById('btn-view-customer');
+            const btnComp = document.getElementById('btn-view-company');
+
+            if (portal === 'company') {
+                custPortal.classList.add('hidden');
+                custLinks.classList.add('hidden');
+                compPortal.classList.remove('hidden');
+
+                btnComp.classList.add('bg-white', 'text-navy-900', 'shadow-sm');
+                btnComp.classList.remove('text-slate-600');
+                btnCust.classList.remove('bg-white', 'text-navy-900', 'shadow-sm');
+                btnCust.classList.add('text-slate-600');
+                updateAdminDashboardUI();
+            } else {
+                compPortal.classList.add('hidden');
+                custPortal.classList.remove('hidden');
+                custLinks.classList.remove('hidden');
+
+                btnCust.classList.add('bg-white', 'text-navy-900', 'shadow-sm');
+                btnCust.classList.remove('text-slate-600');
+                btnComp.classList.remove('bg-white', 'text-navy-900', 'shadow-sm');
+                btnComp.classList.add('text-slate-600');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function requestCompanyPortal() {
+            if (isCompanyAuthenticated) {
+                switchPortal('company');
+            } else {
+                document.getElementById('company-login-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById('company-login-modal').classList.add('hidden');
+        }
+
+        function handleStaffLogin(event) {
+            event.preventDefault();
+            const staffId = document.getElementById('staff-id-input').value.trim();
+            const pin = document.getElementById('staff-pin-input').value.trim();
+            if (staffId && pin) {
+                isCompanyAuthenticated = true;
+                closeLoginModal();
+                switchPortal('company');
+                showToast(`Welcome back, ${staffId}! Company Operations Portal unlocked.`, 'success');
+            }
+        }
+
+        function logoutCompanyPortal() {
+            isCompanyAuthenticated = false;
+            switchPortal('customer');
+            showToast('Company Operations Portal locked.', 'info');
+        }
+
+        function switchAdminTab(tab) {
+            const ordersPanel = document.getElementById('admin-orders-panel');
+            const hrPanel = document.getElementById('admin-hr-panel');
+            const filters = document.getElementById('order-filters');
+            const btnOrders = document.getElementById('tab-orders-btn');
+            const btnHr = document.getElementById('tab-hr-btn');
+
+            if (tab === 'orders') {
+                ordersPanel.classList.remove('hidden');
+                filters.classList.remove('hidden');
+                hrPanel.classList.add('hidden');
+                btnOrders.classList.add('bg-navy-900', 'text-white');
+                btnOrders.classList.remove('text-slate-600');
+                btnHr.classList.remove('bg-navy-900', 'text-white');
+                btnHr.classList.add('text-slate-600');
+            } else {
+                ordersPanel.classList.add('hidden');
+                filters.classList.add('hidden');
+                hrPanel.classList.remove('hidden');
+                btnHr.classList.add('bg-navy-900', 'text-white');
+                btnHr.classList.remove('text-slate-600');
+                btnOrders.classList.remove('bg-navy-900', 'text-white');
+                btnOrders.classList.add('text-slate-600');
+            }
+        }
+
+        function setOrderFilter(filter) {
+            currentOrderFilter = filter;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.classList.add('bg-navy-900', 'text-white');
+                    btn.classList.remove('bg-white', 'text-slate-700', 'text-red-600');
+                } else {
+                    btn.classList.remove('bg-navy-900', 'text-white');
+                    if (btn.dataset.filter === 'EMERGENCY') {
+                        btn.classList.add('bg-white', 'text-red-600');
+                    } else {
+                        btn.classList.add('bg-white', 'text-slate-700');
+                    }
+                }
+            });
+            renderAdminOrders();
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            const idx = ordersStore.findIndex(o => o.id === orderId);
+            if (idx === -1) return;
+            ordersStore[idx].status = newStatus;
+            if (newStatus === 'Accepted' && !ordersStore[idx].assignedTech) {
+                ordersStore[idx].assignedTech = `Certified Specialist (${ordersStore[idx].state} Hub)`;
+            }
+            saveLocalDatabase();
+            showToast(`Order ${ordersStore[idx].trackingId} marked as ${newStatus}.`, 'success');
+        }
+
+        function assignTechToOrder(orderId) {
+            const input = document.getElementById(`tech-input-${orderId}`);
+            if (!input) return;
+            const techName = input.value.trim();
+            if (!techName) {
+                showToast('Please enter a technician or team name first.', 'warning');
+                return;
+            }
+            const idx = ordersStore.findIndex(o => o.id === orderId);
+            if (idx === -1) return;
+            ordersStore[idx].assignedTech = techName;
+            if (ordersStore[idx].status === 'Pending') {
+                ordersStore[idx].status = 'Accepted';
+            }
+            saveLocalDatabase();
+            showToast(`Assigned ${techName} to ${ordersStore[idx].trackingId}!`, 'success');
+        }
+
+        function updateApplicantStatus(appId, newStatus) {
+            const idx = applicantsStore.findIndex(a => a.id === appId);
+            if (idx === -1) return;
+            applicantsStore[idx].status = newStatus;
+            saveLocalDatabase();
+            showToast(`Applicant ${applicantsStore[idx].name} updated to: ${newStatus}`, 'success');
+        }
+
+        function updateAdminDashboardUI() {
+            const totalOrders = ordersStore.length;
+            const pendingCount = ordersStore.filter(o => o.status === 'Pending').length;
+            const activeEmerg = ordersStore.filter(o => o.isEmergency && o.status !== 'Completed' && o.status !== 'Cancelled').length;
+            const revenue = ordersStore
+                .filter(o => o.status !== 'Cancelled')
+                .reduce((acc, o) => acc + Number(o.totalPrice || 0), 0);
+
+            document.getElementById('stat-total-orders').textContent = totalOrders;
+            document.getElementById('stat-emergencies').textContent = activeEmerg;
+            document.getElementById('stat-revenue').textContent = `RM ${revenue.toLocaleString()}`;
+            document.getElementById('stat-applicants').textContent = applicantsStore.length;
+            document.getElementById('hr-count-pill').textContent = applicantsStore.length;
+
+            const navBadge = document.getElementById('nav-pending-badge');
+            if (pendingCount > 0) {
+                navBadge.textContent = pendingCount;
+                navBadge.classList.remove('hidden');
+            } else {
+                navBadge.classList.add('hidden');
+            }
+
+            renderAdminOrders();
+            renderAdminApplicants();
+            lucide.createIcons();
+        }
+
+        function renderAdminOrders() {
+            const container = document.getElementById('orders-container');
+            let filtered = ordersStore;
+
+            if (currentOrderFilter === 'EMERGENCY') {
+                filtered = ordersStore.filter(o => o.isEmergency);
+            } else if (currentOrderFilter !== 'ALL') {
+                filtered = ordersStore.filter(o => o.status === currentOrderFilter);
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-10 text-center border border-slate-200">
+                        <p class="font-extrabold text-navy-900">No service orders match this filter.</p>
+                        <p class="text-xs text-slate-500 mt-1">Switch filter tabs or place a new booking on the Customer Site.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(ord => {
+                const statusColors = {
+                    'Pending': 'bg-amber-100 text-amber-800 border-amber-200',
+                    'Accepted': 'bg-blue-100 text-blue-800 border-blue-200',
+                    'Completed': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                    'Cancelled': 'bg-slate-200 text-slate-700 border-slate-300'
+                }[ord.status] || 'bg-slate-100 text-slate-800';
+
+                return `
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border ${ord.isEmergency ? 'border-red-400 ring-2 ring-red-500/15' : 'border-slate-200'} shadow-sm">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-xl bg-navy-900 text-white font-mono font-extrabold text-xs">${ord.trackingId}</span>
+                            ${ord.isEmergency ? `<span class="px-2.5 py-1 rounded-xl bg-red-600 text-white text-xs font-extrabold flex items-center gap-1"><i data-lucide="siren" class="w-3.5 h-3.5"></i> 24/7 EMERGENCY</span>` : ''}
+                            <span class="px-3 py-1 rounded-xl border text-xs font-extrabold ${statusColors}">${ord.status}</span>
+                            <span class="text-xs font-bold text-slate-500 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-600"></i> ${ord.city}, ${ord.state}</span>
+                        </div>
+                        <div class="text-left lg:text-right">
+                            <span class="text-xl font-extrabold text-navy-900">RM ${Number(ord.totalPrice).toFixed(2)}</span>
+                            <span class="text-[11px] text-slate-400 block">${ord.date} • ${ord.timeSlot}</span>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-12 gap-4 pt-4 items-center">
+                        <div class="md:col-span-6 space-y-1 text-xs sm:text-sm">
+                            <p class="font-extrabold text-navy-900 text-base">${ord.serviceName}</p>
+                            <p class="text-slate-700"><strong>Customer:</strong> ${ord.customerName} (<span class="font-mono">${ord.phone}</span>)</p>
+                            <p class="text-slate-600"><strong>Address & Notes:</strong> ${ord.address}</p>
+                        </div>
+
+                        <div class="md:col-span-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
+                            <div class="flex gap-1.5 flex-1 max-w-xs">
+                                <input type="text" id="tech-input-${ord.id}" value="${ord.assignedTech || ''}" placeholder="Assign Tech Name..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:ring-2 focus:ring-navy-900 outline-none">
+                                <button onclick="assignTechToOrder('${ord.id}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-navy-900 text-white text-xs font-bold shrink-0 cursor-pointer">
+                                    Assign
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap gap-1.5">
+                                ${ord.status === 'Pending' ? `
+                                    <button onclick="updateOrderStatus('${ord.id}', 'Accepted')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">Accept</button>
+                                ` : ''}
+                                ${ord.status !== 'Completed' && ord.status !== 'Cancelled' ? `
+                                    <button onclick="updateOrderStatus('${ord.id}', 'Completed')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Complete</button>
+                                ` : ''}
+                                ${ord.status !== 'Cancelled' && ord.status !== 'Completed' ? `
+                                    <button onclick="updateOrderStatus('${ord.id}', 'Cancelled')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 text-xs font-bold cursor-pointer">Cancel</button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderAdminApplicants() {
+            const container = document.getElementById('applicants-container');
+            if (applicantsStore.length === 0) {
+                container.innerHTML = `<div class="col-span-2 bg-white rounded-3xl p-10 text-center border border-slate-200 text-sm font-bold text-slate-600">No training or job applications yet.</div>`;
+                return;
+            }
+
+            container.innerHTML = applicantsStore.map(app => {
+                const badgeStyle = {
+                    'New Applicant': 'bg-amber-100 text-amber-800',
+                    'Training Enrolled': 'bg-blue-100 text-blue-800',
+                    'Certified & Hired': 'bg-emerald-100 text-emerald-800'
+                }[app.status] || 'bg-slate-100 text-slate-800';
+
+                return `
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h4 class="font-extrabold text-navy-900 text-base">${app.name}</h4>
+                                <p class="text-xs font-semibold text-gold-600">${app.role} • ${app.state}</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${badgeStyle}">${app.status}</span>
+                        </div>
+                        <div class="mt-3 p-3 rounded-2xl bg-slate-50 text-xs space-y-1.5 text-slate-700">
+                            <p><strong>WhatsApp:</strong> <span class="font-mono">${app.phone}</span></p>
+                            <p><strong>Academy Path:</strong> ${app.experiencePath}</p>
+                            <p class="text-slate-600 italic">"${app.bio}"</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                        <button onclick="updateApplicantStatus('${app.id}', 'Training Enrolled')" class="flex-1 py-2 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-bold cursor-pointer">
+                            Enroll in Academy
+                        </button>
+                        <button onclick="updateApplicantStatus('${app.id}', 'Certified & Hired')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+                            Certify & Hire
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // ---------------------------------------------------------------------
+        // 7. UTILITIES & INITIALIZATION
+        // ---------------------------------------------------------------------
+        function copyToClipboard(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {}
+            document.body.removeChild(temp);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-navy-900 text-white border-gold-400',
+                warning: 'bg-amber-600 text-white border-amber-300',
+                error: 'bg-red-600 text-white border-red-300',
+                info: 'bg-slate-900 text-white border-slate-700'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function setDefaultBookingDate() {
+            const dateInput = document.getElementById('book-date');
+            if (dateInput) {
+                dateInput.value = new Date().toISOString().split('T')[0];
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applySavedBrandMedia();
+            renderServiceCards();
+            setDefaultBookingDate();
+            updateHeroEstimator();
+            calculateBookingTotal();
+            loadLocalDatabase();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
